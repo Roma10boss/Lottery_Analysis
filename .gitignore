@@ -1,0 +1,26 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# local dev
+src/
+sessions/
+archive/
+
+# data artifacts
+data/*.backup*
+data/*.bak
+data/win4_raw.csv
+data/pick3_raw.csv
+data/ny_daily_numbers_raw.csv
+data/my_tickets_*.json
+data/dual_tracking.json
+data/rl_models/
+data/prediction_history.json
+data/prediction_history.json.backup
+data/experiments.json
+data/last_draw_result.json
+data/walk_forward_results.json
+data/win4_performance_history.json
+data/fine_tuned_predictions.txt
