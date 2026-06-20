@@ -24,3 +24,33 @@ data/last_draw_result.json
 data/walk_forward_results.json
 data/win4_performance_history.json
 data/fine_tuned_predictions.txt
+data/my_tickets.json
+data/optimal_predictions.json
+data/past_draws_subset.csv
+data/position_bias_analysis.json
+data/rl_predictions.json
+data/digit_transition_analysis.json
+data/which_digit_doubles_analysis.json
+data/download_data.sh
+data/.*.pkl
+data/.last_ml_train_size
+
+# logs and output
+*.log
+nohup.out
+out.log
+tracking_template.csv
+
+# model binaries
+models/
+
+# project-local scripts and tests
+scripts/
+tests/
+
+# desktop integration
+LotteryOS.desktop
+lottery_icon.png
+
+# Claude session files
+.claude/
