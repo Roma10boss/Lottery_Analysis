@@ -39,6 +39,13 @@ BOX_KEYS = [
     ('rand_box', 'Random', '#7f7f7f'),
 ]
 
+# Expected digit-set overlap from chance alone (exact values):
+#   ticket with 4 distinct digits (v7.0, v9.0):  4 * (1 - 0.9**4)
+#   ticket with 4 i.i.d. digits (random):       10 * (1 - 0.9**4)**2
+P_DIGIT_IN_DRAW = 1 - 0.9 ** 4
+CHANCE_DISTINCT = 4 * P_DIGIT_IN_DRAW
+CHANCE_IID = 10 * P_DIGIT_IN_DRAW ** 2
+
 DPI = 160  # overwritten at runtime by --dpi
 plt.rcParams.update({
     'font.size': 10,
@@ -80,12 +87,14 @@ def plot_cumulative(draws, outpath):
     for key, label, color in MODELS:
         series = running_mean([d[key] for d in draws])
         plt.plot(n, series, label=label, color=color, linewidth=1.8)
-    plt.axhline(1.53, color='k', linestyle=':', linewidth=1,
-                label='theoretical expectation (1.53)')
+    plt.axhline(CHANCE_DISTINCT, color='k', linestyle=':', linewidth=1.2,
+                label=f'chance, 4 distinct digits ({CHANCE_DISTINCT:.2f})')
+    plt.axhline(CHANCE_IID, color='k', linestyle='--', linewidth=1,
+                label=f'chance, random digits ({CHANCE_IID:.2f})')
     plt.xlabel('Draw number (walk-forward order)')
     plt.ylabel('Cumulative mean digit-set matches')
     plt.title('Walk-forward progress: cumulative mean digit-set matches')
-    plt.legend(loc='lower right', fontsize=9)
+    plt.legend(loc='upper right', fontsize=9)
     plt.grid(alpha=0.3)
     plt.tight_layout()
     plt.savefig(outpath, dpi=DPI)
@@ -194,12 +203,14 @@ def plot_summary_dashboard(draws, outpath, meta):
     for key, label, color in MODELS:
         ax_cum.plot(n, running_mean([d[key] for d in draws]),
                     label=label, color=color, linewidth=1.8)
-    ax_cum.axhline(1.53, color='k', linestyle=':', linewidth=1,
-                   label='theoretical (1.53)')
+    ax_cum.axhline(CHANCE_DISTINCT, color='k', linestyle=':', linewidth=1.2,
+                   label=f'chance, 4 distinct digits ({CHANCE_DISTINCT:.2f})')
+    ax_cum.axhline(CHANCE_IID, color='k', linestyle='--', linewidth=1,
+                   label=f'chance, random digits ({CHANCE_IID:.2f})')
     ax_cum.set_xlabel('Draw number')
     ax_cum.set_ylabel('Cumulative mean digit-set matches')
     ax_cum.set_title('(a) Convergence of digit-set metric')
-    ax_cum.legend(loc='lower right')
+    ax_cum.legend(loc='upper right')
     ax_cum.grid(alpha=0.3)
 
     # (b) rolling 50-draw mean
