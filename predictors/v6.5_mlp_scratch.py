@@ -4,6 +4,10 @@ WIN 4 v6.5: WALK-FORWARD MLP FROM SCRATCH (NumPy Edition)
 Implements a Multi-Layer Perceptron trained using a sliding window.
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import sys
 import os
 sys.path.insert(0, 'src')
@@ -138,7 +142,7 @@ for i in range(train_limit, -1, -1):
 
 # Save final model
 model.save(model_path)
-print(f"\n✓ Power Upgrade v6.5 MLP trained and saved to {model_path}")
+print(f"\nPower Upgrade v6.5 MLP trained and saved to {model_path}")
 
 # GENERATE NEXT PREDICTIONS (April 7 Midday)
 last_features = get_features(df, -1)
@@ -163,4 +167,4 @@ output = {
 with open('data/my_tickets_win4_v6.5.json', 'w') as f:
     json.dump(output, f, indent=2)
 
-print(f"✓ v6.5 predictions saved to data/my_tickets_win4_v6.5.json")
+print(f"v6.5 predictions saved to data/my_tickets_win4_v6.5.json")

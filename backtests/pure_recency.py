@@ -4,6 +4,10 @@ Backtest pure recency approach on EXP 6 period (April 7-17)
 to validate expected performance improvement
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import pandas as pd
 import numpy as np
 from collections import Counter
@@ -126,7 +130,7 @@ def main():
 
     for r in results:
         actual_str = f"{r['actual'][0]}-{r['actual'][1]}-{r['actual'][2]}-{r['actual'][3]}"
-        status = "✅" if r['avg_matches'] >= 1.5 else "⚪" if r['avg_matches'] >= 1.0 else "❌"
+        status = "ok" if r['avg_matches'] >= 1.5 else "~" if r['avg_matches'] >= 1.0 else "--"
         improvement = r['avg_matches'] - r['hybrid_avg']
         improvement_str = f"{improvement:+.2f}"
 
@@ -159,7 +163,7 @@ def main():
     print(f"\nImprovement:")
     print(f"  Average: {pure_avg - hybrid_avg:+.2f} ({100*(pure_avg - hybrid_avg)/hybrid_avg:+.1f}%)")
     print(f"  vs Random (1.25): {pure_avg - 1.25:+.2f} ({100*(pure_avg - 1.25)/1.25:+.1f}%)")
-    print(f"  Meets 1.50 target: {'YES ✅' if pure_avg >= 1.50 else 'NO ❌'}")
+    print(f"  Meets 1.50 target: {'YES' if pure_avg >= 1.50 else 'NO'}")
 
     print()
 

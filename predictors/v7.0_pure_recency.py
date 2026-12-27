@@ -9,6 +9,10 @@ This approach outperformed the hybrid LSTM model by 0.50 avg matches
 during April 2026 testing (1.70 vs 1.20).
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import pandas as pd
 import numpy as np
 import json

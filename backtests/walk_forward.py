@@ -4,6 +4,10 @@ WALK-FORWARD BACKTESTING
 Generate predictions after each draw, test on NEXT draw
 This is the PROPER way to evaluate the model
 """
+
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 import sys
 sys.path.insert(0, 'src')
 
@@ -93,7 +97,7 @@ def run_walk_forward_backtest(start_date='2026-04-13', num_draws=10):
             break
 
     if start_idx is None:
-        print(f"❌ Could not find start date: {start_date}")
+        print(f"Could not find start date: {start_date}")
         return
 
     print(f"Found start date at index: {start_idx}")
@@ -109,7 +113,7 @@ def run_walk_forward_backtest(start_date='2026-04-13', num_draws=10):
         next_idx = start_idx + i + 1
 
         if next_idx >= len(df):
-            print(f"⚠️  Reached end of data at draw {i+1}")
+            print(f"Reached end of data at draw {i+1}")
             break
 
         current_row = df.iloc[current_idx]
@@ -120,7 +124,7 @@ def run_walk_forward_backtest(start_date='2026-04-13', num_draws=10):
         next_date = next_row['date'].strftime('%Y-%m-%d')
         next_time = next_row.get('draw_time', 'unknown')
 
-        print(f"📅 DRAW {i+1}/{num_draws}")
+        print(f"DRAW {i+1}/{num_draws}")
         print(f"   Training on data through: {current_date} {current_time}")
         print(f"   Predicting for: {next_date} {next_time}")
 
@@ -157,30 +161,30 @@ def run_walk_forward_backtest(start_date='2026-04-13', num_draws=10):
 
     all_avgs = [r['avg_matches'] for r in results]
 
-    print(f"\n📊 OVERALL STATISTICS:")
+    print(f"\nOVERALL STATISTICS:")
     print(f"   Draws tested: {len(results)}")
     print(f"   Average matches: {np.mean(all_avgs):.2f}")
     print(f"   Median matches: {np.median(all_avgs):.2f}")
     print(f"   Std deviation: {np.std(all_avgs):.2f}")
     print(f"   Min / Max: {min(all_avgs):.2f} / {max(all_avgs):.2f}")
 
-    print(f"\n📋 DRAW-BY-DRAW:")
+    print(f"\nDRAW-BY-DRAW:")
     for r in results:
-        status = "✅" if r['avg_matches'] >= 1.5 else "⚪" if r['avg_matches'] >= 1.0 else "❌"
+        status = "ok" if r['avg_matches'] >= 1.5 else "~" if r['avg_matches'] >= 1.0 else "--"
         test_time = str(r['test_time']) if r['test_time'] else 'unknown'
         print(f"   Draw {r['draw_num']:2d}: {r['test_date']} {test_time:8s} → {r['avg_matches']:.2f} {status}")
 
-    print(f"\n🎯 VS RANDOM BASELINE:")
+    print(f"\nVS RANDOM BASELINE:")
     print(f"   Random expected: 1.25")
     print(f"   Your model:      {np.mean(all_avgs):.2f}")
     print(f"   Improvement:     {np.mean(all_avgs) - 1.25:+.2f}")
 
     if np.mean(all_avgs) > 1.30:
-        print(f"   ✅ Beating random!")
+        print(f"   Beating random.")
     elif np.mean(all_avgs) > 1.20:
-        print(f"   ⚪ Slightly better than random")
+        print(f"   Slightly better than random.")
     else:
-        print(f"   ❌ Not beating random")
+        print(f"   Not beating random.")
 
     # Save results
     with open('data/walk_forward_results.json', 'w') as f:
@@ -197,7 +201,7 @@ def run_walk_forward_backtest(start_date='2026-04-13', num_draws=10):
             }
         }, f, indent=2)
 
-    print(f"\n✓ Results saved to data/walk_forward_results.json")
+    print(f"\nResults saved to data/walk_forward_results.json")
     print("="*80)
 
     return results

@@ -3,6 +3,10 @@
 Backtest the frequency-gap pipeline on EXP 6 period
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import numpy as np
 import importlib.util
 
@@ -111,7 +115,7 @@ def main():
 
     for r in results:
         actual_str = f"{r['actual'][0]}-{r['actual'][1]}-{r['actual'][2]}-{r['actual'][3]}"
-        status = "✅" if r['avg_matches'] >= 1.5 else "⚪" if r['avg_matches'] >= 1.0 else "❌"
+        status = "ok" if r['avg_matches'] >= 1.5 else "~" if r['avg_matches'] >= 1.0 else "--"
 
         # Find which approach did best
         approaches = {
@@ -161,8 +165,8 @@ def main():
         improvement = avg - 1.25  # vs random
         print(f"  {i}. {name:20s} {avg:.2f} avg ({improvement:+.2f} vs random)")
 
-    print(f"\nBest approach: {all_approaches[0][0]} 🏆")
-    print(f"Meets 1.50 target: {'YES ✅' if all_approaches[0][1] >= 1.50 else 'NO ❌'}")
+    print(f"\nBest approach: {all_approaches[0][0]}")
+    print(f"Meets 1.50 target: {'YES' if all_approaches[0][1] >= 1.50 else 'NO'}")
 
     print()
 

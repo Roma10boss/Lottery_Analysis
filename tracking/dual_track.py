@@ -17,6 +17,10 @@ Usage:
     python3 dual_track_predictions.py compare
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import json
 import sys
 from datetime import datetime

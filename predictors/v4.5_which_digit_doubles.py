@@ -4,9 +4,9 @@ WIN 4 v4.5: WHICH DIGIT DOUBLES PREDICTOR
 The final piece: Coordinate pattern + digits + which digit doubles
 
 DISCOVERED PATTERNS:
-1. Doubles clustering: 52.69% after doubles (VALIDATED ✓)
-2. Digit persistence: 2.32 digits repeat vs 1.38 expected (VALIDATED ✓)
-3. Position bias: 9/10 digits significant (VALIDATED ✓)
+1. Doubles clustering: 52.69% after doubles (VALIDATED)
+2. Digit persistence: 2.32 digits repeat vs 1.38 expected (VALIDATED)
+3. Position bias: 9/10 digits significant (VALIDATED)
 4. Which digit doubles: Digit 4,7,1 most persistent (NEW!)
 5. Doubled digit persistence: 40% chance same digit doubles again (NEW!)
 
@@ -16,6 +16,10 @@ v4.5 STRATEGY:
 - Predict WHICH of the 3 doubles (persistence scores)
 - Build position-aware prediction
 """
+
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
 
 import sys
 sys.path.insert(0, 'src')
@@ -274,7 +278,7 @@ def generate_v4_5_predictions(system):
 
     print("Top Candidate Digits:")
     for i, c in enumerate(candidates[:8], 1):
-        marker = "✓" if c['in_last_draw'] else " "
+        marker = "x" if c['in_last_draw'] else " "
         print(f"  {i}. {marker} Digit {c['digit']}: score={c['score']:.0f} (persistence={c['persistence']*100:.1f}%)")
     print()
 
@@ -373,13 +377,13 @@ print_header("Coordinated Pattern + Digits + Doubled Digit")
 win4_config = get_config(GameType.WIN_4)
 win4_system = LotteryJackpot('data/past_draws.csv', win4_config)
 
-print("📊 INTEGRATED BIASES:")
+print("INTEGRATED BIASES:")
 print("-" * 80)
-print("1. Pattern (Doubles Clustering): 52.69% after doubles ✓ VALIDATED")
-print("2. Digits (Persistence): 2.32 repeat vs 1.38 expected ✓ VALIDATED")
-print("3. Position Bias: 9/10 digits significant ✓ VALIDATED")
-print("4. Which Digit Doubles: 4,7,1 most persistent (14.7%) ✓ NEW")
-print("5. Doubled Digit Persistence: 40% same doubles again ✓ NEW")
+print("1. Pattern (Doubles Clustering): 52.69% after doubles VALIDATED")
+print("2. Digits (Persistence): 2.32 repeat vs 1.38 expected VALIDATED")
+print("3. Position Bias: 9/10 digits significant VALIDATED")
+print("4. Which Digit Doubles: 4,7,1 most persistent (14.7%) NEW")
+print("5. Doubled Digit Persistence: 40% same doubles again NEW")
 print()
 
 # Generate predictions
@@ -396,7 +400,7 @@ for i, pred in enumerate(predictions, 1):
     unique_digits = pred['unique_digits']
     from_last = pred['from_last_draw']
 
-    marker = "🔥🔥" if from_last >= 3 else "🔥" if from_last >= 2 else "✓" if from_last >= 1 else ""
+    marker = "##" if from_last >= 3 else "#" if from_last >= 2 else "x" if from_last >= 1 else ""
 
     if pattern == 'doubles':
         doubled = pred['doubled_digit']
@@ -451,8 +455,8 @@ print("=" * 80)
 print()
 
 print("v4.0 Results (Mar 4 Evening):")
-print("  - Pattern prediction: 100% ✓ (predicted doubles, got doubles)")
-print("  - Digit accuracy: 100% ✓ (got all 3 unique digits)")
+print("  - Pattern prediction: 100% (predicted doubles, got doubles)")
+print("  - Digit accuracy: 100% (got all 3 unique digits)")
 print("  - Problem: Pattern + digits in DIFFERENT predictions")
 print("  - Result: 0 box bet wins")
 print()
@@ -479,7 +483,7 @@ for i, pred in enumerate(top_4, 1):
         print(f"  {i}. {pred['numbers']} [{pattern_type}] - Confidence: {confidence}")
     print()
 
-print("✓ Predictions saved to: data/my_tickets_win4_v4.5.json")
+print("- Predictions saved to: data/my_tickets_win4_v4.5.json")
 print("=" * 80)
 
 print()

@@ -6,19 +6,19 @@
 
 ---
 
-## 📊 QUICK SUMMARY
+## QUICK SUMMARY
 
 | Approach | Game | Status | Win Rate | ROI | Conclusion |
 |----------|------|--------|----------|-----|------------|
-| Pattern Frequency | Pick 3 | ❌ Failed | 0% | -100% | Too simple, didn't beat random |
-| Hot/Cold Digits | Pick 3 | ❌ Failed | 0% | -100% | No edge over random |
-| Power Digit v1.0 | Win 4 | ❌ Failed | 0% | -100% | 67% digit hit but 0 wins |
-| Power Digit v2.0 | Win 4 | ❌ Failed | 0% | -100% | 100% digit hit (1/1), 50% match, 0 wins |
-| Co-Occurrence v3.0 | Win 4 | ⏳ Untested | N/A | N/A | Generated but not tested |
-| Bias Engine v4.0 | Win 4 | ⏳ Untested | N/A | N/A | 3 mechanical biases found, predictions ready |
-| Positional LSTM | Pick 3 | ❌ Failed | 0% | -100% | 2 draws tested, both lost |
-| Positional LSTM | Win 4 | ❌ Failed | 0% | -100% | 2 draws tested, both lost |
-| Buckle Algorithm | Pick 3 | 🔄 Testing | 0/0 | N/A | Experiment #1 active (0/15 draws) |
+| Pattern Frequency | Pick 3 | Failed | 0% | -100% | Too simple, didn't beat random |
+| Hot/Cold Digits | Pick 3 | Failed | 0% | -100% | No edge over random |
+| Power Digit v1.0 | Win 4 | Failed | 0% | -100% | 67% digit hit but 0 wins |
+| Power Digit v2.0 | Win 4 | Failed | 0% | -100% | 100% digit hit (1/1), 50% match, 0 wins |
+| Co-Occurrence v3.0 | Win 4 | Untested | N/A | N/A | Generated but not tested |
+| Bias Engine v4.0 | Win 4 | Untested | N/A | N/A | 3 mechanical biases found, predictions ready |
+| Positional LSTM | Pick 3 | Failed | 0% | -100% | 2 draws tested, both lost |
+| Positional LSTM | Win 4 | Failed | 0% | -100% | 2 draws tested, both lost |
+| Buckle Algorithm | Pick 3 | Testing | 0/0 | N/A | Experiment #1 active (0/15 draws) |
 
 **Overall Record**: 0 successful techniques out of 8 tested
 **Total Spent**: ~$100+
@@ -27,7 +27,7 @@
 
 ---
 
-## 🎯 APPROACH #1: BASIC PATTERN FREQUENCY
+## APPROACH #1: BASIC PATTERN FREQUENCY
 
 **Date**: December 2025 - January 2026
 **Game**: Pick 3
@@ -50,15 +50,15 @@
 - No edge over house
 
 ### Lessons Learned
-✅ Pattern distribution is real (71.9% unique is consistent)
-❌ Knowing pattern distribution doesn't help pick winning numbers
-❌ Need more sophisticated approach
+- Pattern distribution is real (71.9% unique is consistent)
+- Knowing pattern distribution doesn't help pick winning numbers
+- Need more sophisticated approach
 
 ### Status: **ABANDONED**
 
 ---
 
-## 🎯 APPROACH #2: HOT/COLD DIGIT TRACKING
+## APPROACH #2: HOT/COLD DIGIT TRACKING
 
 **Date**: January 2026
 **Game**: Pick 3 / Win 4
@@ -82,15 +82,15 @@
 - Random selection performed equally well
 
 ### Lessons Learned
-✅ Digits do have temporary streaks (variance)
-❌ Streaks are not predictive (mean reversion)
-❌ Hot/cold is a cognitive bias, not an edge
+- Digits do have temporary streaks (variance)
+- Streaks are not predictive (mean reversion)
+- Hot/cold is a cognitive bias, not an edge
 
 ### Status: **ABANDONED**
 
 ---
 
-## 🎯 APPROACH #3: POWER DIGIT v1.0 (WIN 4)
+## APPROACH #3: POWER DIGIT v1.0 (WIN 4)
 
 **Date**: March 2, 2026
 **Game**: Win 4
@@ -116,16 +116,16 @@
 - Strategy was sound, but not enough
 
 ### Lessons Learned
-✅ Power digit concept works (67% hit rate)
-✅ Wheeling guarantees at least one match if power digit hits
-❌ Partial matches don't pay (need all 4 digits)
-❌ Need better strategy for non-power digits
+- Power digit concept works (67% hit rate)
+- Wheeling guarantees at least one match if power digit hits
+- Partial matches don't pay (need all 4 digits)
+- Need better strategy for non-power digits
 
 ### Status: **EVOLVED TO v2.0**
 
 ---
 
-## 🎯 APPROACH #4: POWER DIGIT v2.0 (WIN 4)
+## APPROACH #4: POWER DIGIT v2.0 (WIN 4)
 
 **Date**: March 3, 2026
 **Game**: Win 4
@@ -153,16 +153,16 @@
 - Other digits still unpredictable
 
 ### Lessons Learned
-✅ Power digit strategy confirmed (100% hit)
-✅ Pattern coverage is good (93.5%)
-❌ Still can't predict the other 3 digits reliably
-❌ Need new approach beyond frequency/patterns
+- Power digit strategy confirmed (100% hit)
+- Pattern coverage is good (93.5%)
+- Still can't predict the other 3 digits reliably
+- Need new approach beyond frequency/patterns
 
 ### Status: **SUPERSEDED BY v3.0 & v4.0**
 
 ---
 
-## 🎯 APPROACH #5: CO-OCCURRENCE ENGINE v3.0 (WIN 4)
+## APPROACH #5: CO-OCCURRENCE ENGINE v3.0 (WIN 4)
 
 **Date**: March 4, 2026
 **Game**: Win 4
@@ -194,16 +194,16 @@
 - Need to test STABILITY, not just FREQUENCY
 
 ### Lessons Learned
-✅ Co-occurrence analysis is comprehensive
-❌ Frequency alone isn't enough (need stability testing)
-❌ Didn't account for time windows
-⏳ Needs stability analysis before testing
+- Co-occurrence analysis is comprehensive
+- Frequency alone isn't enough (need stability testing)
+- Didn't account for time windows
+- Needs stability analysis before testing
 
 ### Status: **NEEDS STABILITY TESTING** (Queued as Experiment #4)
 
 ---
 
-## 🎯 APPROACH #6: BIAS ENGINE v4.0 (WIN 4)
+## APPROACH #6: BIAS ENGINE v4.0 (WIN 4)
 
 **Date**: March 4, 2026
 **Game**: Win 4
@@ -237,7 +237,7 @@
 [3, 3, 9, 9] - 2 from last draw (doubles)
 [9, 9, 7, 6] - 1 from last draw (doubles)
 [7, 6, 7, 8] - New digits (doubles)
-[2, 3, 6, 9] - 3 from last draw (unique) ⭐ HIGH CONFIDENCE
+[2, 3, 6, 9] - 3 from last draw (unique) HIGH CONFIDENCE
 + 3 more variations
 ```
 
@@ -252,17 +252,17 @@
 - Too much chasing, needed structure
 
 ### Lessons Learned
-✅ **THREE REAL MECHANICAL BIASES FOUND** (all p < 0.05)
-✅ Most sophisticated analysis to date
-✅ Position bias is VERY significant (p < 0.000001)
-✅ Digit persistence is exploitable (+69%)
-⏳ NEEDS FORWARD TESTING (Queued as Experiment #2)
+- **THREE REAL MECHANICAL BIASES FOUND** (all p < 0.05)
+- Most sophisticated analysis to date
+- Position bias is VERY significant (p < 0.000001)
+- Digit persistence is exploitable (+69%)
+- NEEDS FORWARD TESTING (Queued as Experiment #2)
 
 ### Status: **READY TO TEST** (Experiment #2 in queue)
 
 ---
 
-## 🎯 APPROACH #7: POSITIONAL LSTM
+## APPROACH #7: POSITIONAL LSTM
 
 **Date**: February-March 2026
 **Game**: Pick 3 / Win 4
@@ -296,17 +296,17 @@
 - 2 draws not enough to evaluate properly
 
 ### Lessons Learned
-✅ Model learns patterns (2.5x better than random per position)
-✅ LSTM captures temporal dependencies
-❌ Per-position accuracy doesn't compose to full wins
-❌ Need larger sample size to evaluate (15+ draws)
-⏳ NEEDS PROPER TEST (Queued as Experiment #3)
+- Model learns patterns (2.5x better than random per position)
+- LSTM captures temporal dependencies
+- Per-position accuracy doesn't compose to full wins
+- Need larger sample size to evaluate (15+ draws)
+- NEEDS PROPER TEST (Queued as Experiment #3)
 
 ### Status: **NEEDS DISCIPLINED TEST** (Experiment #3 in queue)
 
 ---
 
-## 🎯 APPROACH #8: BUCKLE ALGORITHM (BINARY LSTM)
+## APPROACH #8: BUCKLE ALGORITHM (BINARY LSTM)
 
 **Date**: March 3-5, 2026
 **Game**: Pick 3 / Win 4
@@ -341,10 +341,10 @@
 - **Draws Tested**: 0/15 (Experiment #1 active)
 
 ### Current Status
-✅ Model trained on 100% of historical data
-✅ Predictions locked for 15 draws
-🔄 **ACTIVE EXPERIMENT** (Experiment #1)
-⏳ Waiting for March 5 draw results
+- Model trained on 100% of historical data
+- Predictions locked for 15 draws
+**ACTIVE EXPERIMENT** (Experiment #1)
+- Waiting for March 5 draw results
 
 ### Success Criteria (Pre-Committed)
 - Avg digits matched >2.5 (vs 1.5 random)
@@ -356,11 +356,11 @@
 **If successful**: Continue to 30 draws
 **If failure**: Move to Experiment #2 (Bias Engine v4.0)
 
-### Status: **🔄 ACTIVE TESTING** (0/15 draws completed)
+### Status: **ACTIVE TESTING** (0/15 draws completed)
 
 ---
 
-## 📈 EVOLUTION TIMELINE
+## EVOLUTION TIMELINE
 
 ```
 Dec 2025: Pattern Frequency → FAILED (too simple)
@@ -377,26 +377,26 @@ Mar 4: Bias Engine v4.0 → READY (3 biases discovered)
     ↓
 Feb-Mar: Positional LSTM → NEEDS PROPER TEST (2 draws insufficient)
     ↓
-Mar 5: Buckle Algorithm → 🔄 ACTIVE (Experiment #1)
+Mar 5: Buckle Algorithm → ACTIVE (Experiment #1)
 ```
 
 ---
 
-## 🎓 KEY LEARNINGS
+## KEY LEARNINGS
 
 ### What Worked
-✅ Power digit strategy (100% hit rate when tested)
-✅ Pattern distribution is consistent (71.9% unique)
-✅ Mechanical biases exist (position, persistence, clustering)
-✅ LSTM learns patterns (25% vs 10% random)
-✅ Binary encoding is theoretically sound
+- Power digit strategy (100% hit rate when tested)
+- Pattern distribution is consistent (71.9% unique)
+- Mechanical biases exist (position, persistence, clustering)
+- LSTM learns patterns (25% vs 10% random)
+- Binary encoding is theoretically sound
 
 ### What Didn't Work
-❌ Simple frequency analysis (too basic)
-❌ Hot/cold tracking (mean reversion kills it)
-❌ Partial matches (need all digits for box win)
-❌ Short-term testing (2 draws not enough)
-❌ Hope-based adjustments (need discipline)
+- Simple frequency analysis (too basic)
+- Hot/cold tracking (mean reversion kills it)
+- Partial matches (need all digits for box win)
+- Short-term testing (2 draws not enough)
+- Hope-based adjustments (need discipline)
 
 ### Critical Insights
 1. **Per-position accuracy ≠ full ticket wins**: 25% per digit → 1.6% for 3 digits
@@ -418,7 +418,7 @@ This shift led to:
 
 ---
 
-## 🔬 CURRENT EXPERIMENTAL FRAMEWORK
+## CURRENT EXPERIMENTAL FRAMEWORK
 
 ### Approach
 1. Lock technique parameters before testing
@@ -435,22 +435,22 @@ This shift led to:
 - Statistical significance (target: p < 0.05)
 
 ### Discipline Rules
-- ⚠️ NO adjustments mid-experiment
-- ⚠️ NO changing bet amounts
-- ⚠️ NO cherry-picking predictions
-- ⚠️ Accept data objectively
+- NO adjustments mid-experiment
+- NO changing bet amounts
+- NO cherry-picking predictions
+- Accept data objectively
 
 ---
 
-## 📋 NEXT TECHNIQUES TO TEST
+## NEXT TECHNIQUES TO TEST
 
 ### Queue
-1. **🔄 Buckle Algorithm** - Active (0/15 draws)
-2. **⏳ Bias Engine v4.0** - Ready (3 mechanical biases)
-3. **⏳ Positional LSTM** - Ready (25-27% per-position)
-4. **⏳ Co-Occurrence Stability** - Needs stability analysis
-5. **⏳ Pure Random** - Control baseline
-6. **⏳ Ensemble Hybrid** - Combine best techniques
+1. **Buckle Algorithm** - Active (0/15 draws)
+2. **Bias Engine v4.0** - Ready (3 mechanical biases)
+3. **Positional LSTM** - Ready (25-27% per-position)
+4. **Co-Occurrence Stability** - Needs stability analysis
+5. **Pure Random** - Control baseline
+6. **Ensemble Hybrid** - Combine best techniques
 
 ### Expected Timeline
 - Each technique: 15 draws minimum
@@ -460,7 +460,7 @@ This shift led to:
 
 ---
 
-## 🎯 ULTIMATE GOAL
+## ULTIMATE GOAL
 
 **Not**: Win money (EV is negative by design)
 
@@ -486,7 +486,7 @@ This shift led to:
 
 ---
 
-## 📊 FAILURE RATE ANALYSIS
+## FAILURE RATE ANALYSIS
 
 **Techniques fully tested**: 6
 **Techniques succeeded**: 0
@@ -508,7 +508,7 @@ This shift led to:
 
 ---
 
-## 💡 INSIGHTS FOR FUTURE SESSIONS
+## INSIGHTS FOR FUTURE SESSIONS
 
 ### When starting new session:
 1. Read APPROACH_HISTORY.md (this file) first
@@ -537,7 +537,7 @@ This shift led to:
 
 ---
 
-## 🎯 APPROACH #9: BIAS ENGINE v4.5 (WIN 4)
+## APPROACH #9: BIAS ENGINE v4.5 (WIN 4)
 
 **Date**: March 13, 2026
 **Game**: Win 4
@@ -557,8 +557,8 @@ This shift led to:
 - **Draws Tested**: 0/15 (Experiment #2 active)
 
 ### Current Status
-✅ Predictions established for 15 draws
-🔄 **ACTIVE EXPERIMENT** (Experiment #2)
+- Predictions established for 15 draws
+**ACTIVE EXPERIMENT** (Experiment #2)
 
 ### Success Criteria (Pre-Committed)
 - Avg digits matched >2.0 (vs 1.6 random)

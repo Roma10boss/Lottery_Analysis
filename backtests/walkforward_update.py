@@ -11,12 +11,15 @@ Usage:
     python3 walkforward_update.py
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import pandas as pd
 import numpy as np
 import json
 import urllib.request
-import csv
-import io
+import urllib.parse
 from datetime import datetime
 from collections import Counter, defaultdict
 
@@ -111,39 +114,46 @@ def load_historical_win4(csv_path='data/past_draws.csv'):
     return df
 
 
-def get_new_draws_from_api():
-    """Fetch all draws from April 20 evening onwards in chronological order."""
-    url = 'https://data.ny.gov/api/views/hj4u-8nyt/rows.csv?accessType=DOWNLOAD'
+def get_new_draws_from_api(start_date='2026-04-20'):
+    """Fetch draws on or after start_date from the NY SODA JSON endpoint,
+    in chronological order (midday before evening within each day).
+
+    The older CSV `rows.csv?accessType=DOWNLOAD` endpoint was deprecated
+    at the source and now returns HTTP 410.
+    """
+    params = urllib.parse.urlencode({
+        '$where': f"draw_date >= '{start_date}T00:00:00'",
+        '$order': 'draw_date',
+        '$limit': 50000,
+    })
+    url = f'https://data.ny.gov/resource/hj4u-8nyt.json?{params}'
     with urllib.request.urlopen(url, timeout=30) as resp:
-        content = resp.read().decode('utf-8')
+        rows = json.loads(resp.read().decode('utf-8'))
 
-    reader = csv.DictReader(io.StringIO(content))
-    rows = list(reader)
-
-    cutoff = datetime(2026, 4, 20)
+    cutoff = datetime.strptime(start_date, '%Y-%m-%d')
     draws_by_date = {}
 
     for r in rows:
-        try:
-            date = datetime.strptime(r['Draw Date'], '%m/%d/%Y')
-            if date < cutoff:
-                break
-            entry = draws_by_date.setdefault(date, {})
-            if date == cutoff:
-                eve = r['Evening Win 4 #'].strip().zfill(4)
-                if len(eve) == 4 and eve.isdigit():
-                    entry['evening'] = [int(eve[i]) for i in range(4)]
-            else:
-                mid = r['Midday Win 4 #'].strip().zfill(4)
-                if len(mid) == 4 and mid.isdigit():
-                    entry['midday'] = [int(mid[i]) for i in range(4)]
-                eve = r['Evening Win 4 #'].strip().zfill(4)
-                if len(eve) == 4 and eve.isdigit():
-                    entry['evening'] = [int(eve[i]) for i in range(4)]
-        except Exception:
+        raw_date = r.get('draw_date', '')
+        if not raw_date:
             continue
+        try:
+            date = datetime.strptime(raw_date[:10], '%Y-%m-%d')
+        except ValueError:
+            continue
+        entry = draws_by_date.setdefault(date, {})
+        if date == cutoff:
+            eve = str(r.get('evening_win_4', '')).strip().zfill(4)
+            if len(eve) == 4 and eve.isdigit():
+                entry['evening'] = [int(eve[i]) for i in range(4)]
+        else:
+            mid = str(r.get('midday_win_4', '')).strip().zfill(4)
+            if len(mid) == 4 and mid.isdigit():
+                entry['midday'] = [int(mid[i]) for i in range(4)]
+            eve = str(r.get('evening_win_4', '')).strip().zfill(4)
+            if len(eve) == 4 and eve.isdigit():
+                entry['evening'] = [int(eve[i]) for i in range(4)]
 
-    # Build chronological list: midday before evening within each day
     new_draws = []
     for date in sorted(draws_by_date.keys()):
         entry = draws_by_date[date]

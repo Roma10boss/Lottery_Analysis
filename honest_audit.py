@@ -7,9 +7,9 @@ from scratch (clean, no duplicates), compares both models to random baseline,
 and gives a brutally honest assessment of what the models are actually doing.
 """
 
+import argparse
 import urllib.request
-import csv
-import io
+import urllib.parse
 import json
 import random
 import numpy as np
@@ -106,58 +106,58 @@ class RandomBaseline:
 
 # ─── Fetch data ────────────────────────────────────────────────────────────
 
-def fetch_all_win4_draws():
-    """Fetch all Win4 draws from NY API, return sorted oldest-first."""
-    print("Fetching Win4 data from NY State API...")
-    url = 'https://data.ny.gov/api/views/hj4u-8nyt/rows.csv?accessType=DOWNLOAD'
+def fetch_win4_draws(start_date, end_date):
+    """Fetch Win4 draws from NY SODA API in [start_date, end_date], oldest first."""
+    print(f"Fetching Win4 data from NY State API ({start_date} to {end_date})...")
+    where = (
+        f"draw_date >= '{start_date}T00:00:00' "
+        f"AND draw_date <= '{end_date}T23:59:59'"
+    )
+    params = urllib.parse.urlencode({
+        '$where': where,
+        '$order': 'draw_date',
+        '$limit': 50000,
+    })
+    url = f'https://data.ny.gov/resource/hj4u-8nyt.json?{params}'
     with urllib.request.urlopen(url, timeout=60) as resp:
-        content = resp.read().decode('utf-8')
+        rows = json.loads(resp.read().decode('utf-8'))
+    print(f"  API returned {len(rows)} draw-days")
 
-    reader = csv.DictReader(io.StringIO(content))
-    rows = list(reader)
-    print(f"  API returned {len(rows)} rows")
-
-    cutoff_start = datetime(2026, 4, 20)
     draws = []
-
     for r in rows:
-        try:
-            date = datetime.strptime(r['Draw Date'], '%m/%d/%Y')
-            if date < cutoff_start:
-                continue
-
-            for time_label, field in [('midday', 'Midday Win 4 #'), ('evening', 'Evening Win 4 #')]:
-                val = r.get(field, '').strip().zfill(4)
-                if len(val) == 4 and val.isdigit():
-                    # Skip Apr 20 midday (before our tracking start)
-                    if date == cutoff_start and time_label == 'midday':
-                        continue
-                    draws.append({
-                        'date': date.strftime('%Y-%m-%d'),
-                        'time': time_label,
-                        'actual': [int(val[i]) for i in range(4)]
-                    })
-        except Exception:
+        raw_date = r.get('draw_date', '')
+        if not raw_date:
             continue
+        try:
+            date = datetime.strptime(raw_date[:10], '%Y-%m-%d')
+        except ValueError:
+            continue
+        for time_label, field in [('midday', 'midday_win_4'), ('evening', 'evening_win_4')]:
+            val = str(r.get(field, '')).strip().zfill(4)
+            if len(val) == 4 and val.isdigit():
+                draws.append({
+                    'date': date.strftime('%Y-%m-%d'),
+                    'time': time_label,
+                    'actual': [int(val[i]) for i in range(4)],
+                })
 
-    # Sort oldest first (midday before evening within each day)
     draws.sort(key=lambda x: (x['date'], 0 if x['time'] == 'midday' else 1))
-    print(f"  Found {len(draws)} draws from Apr 20 evening onwards")
+    print(f"  Parsed {len(draws)} individual draws")
     return draws
 
 
-def load_pre_apr20_history(csv_path='data/past_draws.csv'):
-    """Load Win4 draws up to and including Apr 20 midday as baseline."""
+def load_history_before(cutoff_date, csv_path='data/past_draws.csv'):
+    """Load Win4 draws strictly before cutoff_date (YYYY-MM-DD) as baseline."""
     import pandas as pd
     df = pd.read_csv(csv_path)
     df = df[df['game_type'] == 'win4'].copy()
     df['date'] = pd.to_datetime(df['date'])
     df = df.sort_values('date').reset_index(drop=True)
-    baseline = df[df['date'] <= '2026-04-20']
+    baseline = df[df['date'] < cutoff_date]
     rows = []
     for _, row in baseline.iterrows():
         rows.append([int(row['n1']), int(row['n2']), int(row['n3']), int(row['n4'])])
-    print(f"  Loaded {len(rows)} historical Win4 draws as baseline")
+    print(f"  Loaded {len(rows)} historical Win4 draws before {cutoff_date} as baseline")
     return rows
 
 
@@ -187,16 +187,20 @@ def any_box_win(tickets, actual):
 
 # ─── Main audit ─────────────────────────────────────────────────────────────
 
-def main():
+def main(start_date='2026-04-20', end_date=None, output_path='data/audit_results.json'):
+    if end_date is None:
+        end_date = datetime.now().strftime('%Y-%m-%d')
+
     print("=" * 72)
     print("HONEST MODEL AUDIT".center(72))
+    print(f"Window: {start_date} to {end_date}".center(72))
     print(f"Run date: {datetime.now().strftime('%Y-%m-%d %H:%M')}".center(72))
     print("=" * 72)
     print()
 
     # Load data
-    baseline_history = load_pre_apr20_history()
-    new_draws = fetch_all_win4_draws()
+    baseline_history = load_history_before(start_date)
+    new_draws = fetch_win4_draws(start_date, end_date)
     print()
 
     if not new_draws:
@@ -425,14 +429,15 @@ def main():
     clean_tracking = {
         'primary_method': 'v7.0_pure_recency',
         'paper_method': 'v9.0_frequency_gap',
-        'start_date': '2026-04-20',
+        'start_date': start_date,
+        'end_date': end_date,
         'audit_run': datetime.now().isoformat(),
         'total_draws': n,
         'draws': results
     }
-    with open('data/audit_results.json', 'w') as f:
+    with open(output_path, 'w') as f:
         json.dump(clean_tracking, f, indent=2, default=str)
-    print(f"Clean audit results saved to data/audit_results.json ({n} draws)")
+    print(f"Clean audit results saved to {output_path} ({n} draws)")
     print()
 
     # ─── Generate fresh predictions ────────────────────────────────────────
@@ -466,5 +471,14 @@ def main():
 
 if __name__ == '__main__':
     import os
-    os.chdir('/home/romegustave/Documents/Lottery_analysis/lottery-analysis')
-    main()
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+    parser = argparse.ArgumentParser(description='Walk-forward audit of Win4 predictors.')
+    parser.add_argument('--start', default='2026-04-20',
+                        help='Start date (YYYY-MM-DD), inclusive. Default: 2026-04-20')
+    parser.add_argument('--end', default=None,
+                        help='End date (YYYY-MM-DD), inclusive. Default: today.')
+    parser.add_argument('--output', default='data/audit_results.json',
+                        help='Where to save JSON results.')
+    args = parser.parse_args()
+    main(start_date=args.start, end_date=args.end, output_path=args.output)

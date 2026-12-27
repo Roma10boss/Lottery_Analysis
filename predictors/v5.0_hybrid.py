@@ -9,6 +9,10 @@ STRATEGY:
 3. Ensemble Coordination: Ranks digits by a hybrid score and optimizes positioning using RF.
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import sys
 import os
 import itertools
@@ -219,4 +223,4 @@ output = {
 with open('data/my_tickets_win4_v5.0.json', 'w') as f:
     json.dump(output, f, indent=2)
 
-print(f"\n✓ Predictions saved to data/my_tickets_win4_v5.0.json")
+print(f"\nPredictions saved to data/my_tickets_win4_v5.0.json")

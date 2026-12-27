@@ -13,6 +13,10 @@ Advanced statistical approach using:
 This is a proper data science approach to lottery prediction.
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import pandas as pd
 import numpy as np
 import json

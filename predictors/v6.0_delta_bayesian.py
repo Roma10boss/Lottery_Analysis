@@ -9,6 +9,10 @@ STRATEGY:
 3. Abbreviated Wheeling: Guarantees 3/4 wins if the 4/6 master digits hit.
 """
 
+import os as _os
+_os.chdir(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+
+
 import sys
 import os
 sys.path.insert(0, 'src')
@@ -116,4 +120,4 @@ output = {
 with open('data/my_tickets_win4_v6.0.json', 'w') as f:
     json.dump(output, f, indent=2)
 
-print(f"\n✓ Predictions saved to data/my_tickets_win4_v6.0.json")
+print(f"\nPredictions saved to data/my_tickets_win4_v6.0.json")
