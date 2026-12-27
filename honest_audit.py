@@ -335,9 +335,9 @@ def main(start_date='2026-04-20', end_date=None, output_path='data/audit_results
     print("Win4 draws 4 digits 0-9 with repetition (10^4 = 10,000 combos).")
     print()
     print("Digit-set match expected value (theory):")
-    print("  Avg unique digits in a 4-digit draw (0-9 w/ repeats) ≈ 3.024")
-    print("  Avg unique digits in a 4-digit ticket ≈ 3.024 (same structure)")
-    print("  Expected set intersection ≈ 1.53  (simulation confirmed)")
+    print("  Avg unique digits in a 4-digit draw (0-9 w/ repeats) = 3.439")
+    print("  Random ticket (repeats allowed): expected set match = 1.183")
+    print("  Ticket with 4 distinct digits (v7.0, v9.0): expected set match = 1.376")
     print()
 
     # Monte Carlo to confirm
